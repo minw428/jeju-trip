@@ -1,7 +1,9 @@
 "use strict";
-const U={"air": "https://www.airport.co.kr/jeju/", "sea": "https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000018413&menuId=DOM_000001718002000000", "dr": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500522&menuId=DOM_000001718002000000", "mu": "https://www.much.go.kr/cooperation/net/haen.do", "aq": "https://www.aquaplanet.co.kr/jeju/information/use_price.do", "bi": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500270&menuId=DOM_000001", "wo": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500496&menuId=DOM_000001720004000000", "che": "https://superchart.com/ko/%40jeju-stone-wall-gukbap-morning/seongsan-galchi-jorim-family-early-dinner/", "du": "https://www.tabling.co.kr/place/677cc89166de5f06987729f1", "vie": "https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_300000000014654", "py": "https://www.tabling.co.kr/place/677ccc7c66de5f06987f3013", "mo": "https://jeju.matjipnote.com/jejusi/dari-tteuneun-siktak-woljeong/", "hm": "https://www.diningcode.com/profile.php?rid=nlxDSAIYKUD3", "lt": "https://festival.ttpk.co.kr/places/2858976", "ha": "https://www.diningcode.com/profile.php?rid=qgKhhlFM7gOE", "te": "https://www.tabling.co.kr/place/677ccb1666de5f06987c9a6b", "gold": "https://jeju.matjipnote.com/seogwiposi/geumdot-seongsan-heukdwaeji/"}, geoSources={"che":"https://findby.co.kr/details/63641-501303350185-st-652b0ac48c641f9e388a4007","vie":"https://visitjeju.net/kr/detail/view?contentsid=CNTS_300000000014444&menuId=DOM_000001719000000000","py":"https://findby.co.kr/details/63360-501103349079-st-652b1b538c641f9e38928ae4","mo":"https://kor.clubrichtour.co.kr/bbs/board.php?bo_table=datagokr_Kor&page=382&sca=%EC%9D%8C%EC%8B%9D&sod=asc&sop=and&sst=wr_hit&wr_id=29211","hm":"https://findby.co.kr/details/63333-501103349112-st-652b533c8c641f9e38a191ca","lt":"https://findby.co.kr/details/63643-501303350310-st-652b0b788c641f9e388abfa3","ha":"https://findby.co.kr/details/63362-501104847645-st-652b1bef8c641f9e3892c6c2","te":"https://findby.co.kr/details/63358-501103349242-st-652b1aa98c641f9e389249a5"};
+const U={"air": "https://www.airport.co.kr/jeju/", "jc": "https://www.jejuair.net/ko/linkService/fastProcedure/guide.do?index=2", "sea": "https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000018413&menuId=DOM_000001718002000000", "dr": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500522&menuId=DOM_000001718002000000", "mu": "https://www.much.go.kr/cooperation/net/haen.do", "aq": "https://www.aquaplanet.co.kr/jeju/information/use_price.do", "bi": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500270&menuId=DOM_000001", "wo": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500496&menuId=DOM_000001720004000000", "che": "https://superchart.com/ko/%40jeju-stone-wall-gukbap-morning/seongsan-galchi-jorim-family-early-dinner/", "du": "https://www.tabling.co.kr/place/677cc89166de5f06987729f1", "vie": "https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_300000000014654", "py": "https://www.tabling.co.kr/place/677ccc7c66de5f06987f3013", "mo": "https://jeju.matjipnote.com/jejusi/dari-tteuneun-siktak-woljeong/", "hm": "https://www.diningcode.com/profile.php?rid=nlxDSAIYKUD3", "lt": "https://festival.ttpk.co.kr/places/2858976", "ha": "https://www.diningcode.com/profile.php?rid=qgKhhlFM7gOE", "te": "https://www.tabling.co.kr/place/677ccb1666de5f06987c9a6b", "gold": "https://jeju.matjipnote.com/seogwiposi/geumdot-seongsan-heukdwaeji/"}, geoSources={"che":"https://findby.co.kr/details/63641-501303350185-st-652b0ac48c641f9e388a4007","vie":"https://visitjeju.net/kr/detail/view?contentsid=CNTS_300000000014444&menuId=DOM_000001719000000000","py":"https://findby.co.kr/details/63360-501103349079-st-652b1b538c641f9e38928ae4","mo":"https://kor.clubrichtour.co.kr/bbs/board.php?bo_table=datagokr_Kor&page=382&sca=%EC%9D%8C%EC%8B%9D&sod=asc&sop=and&sst=wr_hit&wr_id=29211","hm":"https://findby.co.kr/details/63333-501103349112-st-652b533c8c641f9e38a191ca","lt":"https://findby.co.kr/details/63643-501303350310-st-652b0b788c641f9e388abfa3","ha":"https://findby.co.kr/details/63362-501104847645-st-652b1bef8c641f9e3892c6c2","te":"https://findby.co.kr/details/63358-501103349242-st-652b1aa98c641f9e389249a5"};
 const P={
+gmp:['김포공항','김포국제공항 국내선',37.558,126.803],
 air:['제주공항','제주국제공항 국내선',33.5068,126.4929],
+pol:['폴스타 핸드오버 제주','제주시 연삼로 259 1층',33.492582,126.520233,'064-712-6300'],
 sea:['광치기해변','서귀포시 성산읍 광치기해변 주차장',33.4515,126.9246],
 dr:['종달리전망대','제주 구좌읍 종달리 전망대',33.50375,126.91271],
 aq:['아쿠아플라넷 제주','서귀포시 성산읍 섭지코지로 95',33.432977,126.927796,'1833-7001'],
@@ -32,10 +34,10 @@ ha:['cake','세화 바다와 제주 당근케이크','4.3',637,'ChIJW1jFCHQWDTUR
 te:['tea','월정리 창가에서 커피 한 잔','4.5',350,'ChIJ4UeLOOwXDTURiAm8MlXFClk','스페셜티 커피 7,000원 · 플랫화이트 7,500원','일 09:00~18:00 기준 · 주문 마감 문의','세화에서 카페를 건너뛰었거나 일찍 도착하면 저녁 식사 전 한 곳만 이용하세요.','주차 가능 안내 · 해안도로변']
 };
 const trip={title:'겨울, 제주 동쪽',timeZone:'Asia/Seoul',days:[
-['첫날','제주 동부','첫 저녁은 성산에서','공항에서 성산으로 이동하고 여유 있게 저녁을 즐기는 날입니다.','출발 전 비와 도로 상황을 확인하고 늦어지면 주문 마감을 확인하세요.','sea','tea','성산일출봉','비 오는 제주'],
+['첫날','제주시 → 성산','공항에서 폴스타 픽업 후 성산으로','제주공항에서 택시로 폴스타 핸드오버 제주에 가요. 14:50에 차를 받아 15:20에 성산으로 출발하는 계획입니다.','도착이 늦어지면 18시 전 차량 인수가 가능한지 먼저 전화하세요.','sea','tea','성산일출봉','비 오는 제주'],
 ['둘째 날','성산 · 종달','일출봉을 바라보는 하루','광치기해변에서 사진을 남기고 창가에 앉아 바다를 봅니다.','오전에 비가 계속 오거나 바람이 강하면 수족관으로 바꾸세요.','sea','aqua','광치기에서 본 성산일출봉','아쿠아플라넷 제주'],
 ['셋째 날','구좌','브런치에서 숲과 바다까지','브런치를 먹고 비자림 입구를 짧게 걸어요. 오후에는 세화 바다 앞에서 쉽니다.','브런치 후 비가 오거나 숲길이 미끄러우면 해녀박물관으로 바꾸세요.','forest','museum','비자림','해녀박물관'],
-['마지막 날','제주시','느긋한 귀갓길','마지막 날은 이동에 여유를 두세요.','비나 눈이 오면 평소보다 이른 출발을 권해요.','sky','rain','제주공항','제주공항']
+['마지막 날','월정리 → 제주시','폴스타 반납 후 김포로','월정리에서 08:50 출발해 10:30 반납을 목표로 해요. 반납 시각은 센터와 협의 전입니다.','08:00에 도로 상황을 확인하고 비·눈이 오거나 예상 운전이 70분을 넘으면 08:30에 출발하세요.','sky','rain','제주공항','제주공항']
 ].map((a,i)=>({label:a[0],area:a[1],title:a[2],intro:a[3],rule:a[4],art:a.slice(5,7),caption:a.slice(7,9)}))};
 const meals=[
 [['저녁','18:30','che','vie','gold']],
@@ -45,7 +47,14 @@ const morning=['성산에서 첫 저녁을 즐겨보세요.','점심과 저녁 �
 function plan(d,w,picks) {
 const [a,b,c]=picks, e=(time,k,title,note,from='',mode='차량',state='예정')=>({time,k,title,note,from,mode,state});
 const meal=(t,k,m,from)=>e(t,k,m+' · '+P[k][0],R[k][1]+' · '+R[k][5],from);
-if(!d)return [e('오후','air','제주에서 출발','성산까지 교통과 날씨에 따라 70~90분 이상을 잡으세요.'),e('18:30',a,'성산 저녁 · '+P[a][0],R[a][1],"16:50")];
+if(!d)return [
+e('10:40','gmp','김포공항 국내선','수하물 수속 후 11시경 이른 점심. 12:05까지 탑승구에 도착하는 게 목표예요.'),
+e('12:40','gmp','대한항공 KE1103','김포 국내선 출발 → 제주 13:55 도착.','',null,'확정'),
+e('13:55','air','제주 도착','짐을 찾고 1층 3번 게이트 밖 횡단보도를 건너 시내 택시 승강장으로 가세요.','',null,'확정'),
+e('14:25','air','공항에서 택시 탑승','기사님께 제주시 연삼로 259로 가 달라고 말씀하세요.','',null,'목표'),
+e('14:50','pol','폴스타 차량 픽업','폴스타 핸드오버 제주 · 제주시 연삼로 259 1층. 운전면허증과 폴스타 키를 제시하고 반납 시간과 충전 잔량 기준을 확인하세요.','14:25','택시','인수 목표'),
+e('15:20',null,'성산으로 출발','차량 상태를 확인한 뒤 출발하세요. '+(w?'16:45':'16:35')+'쯤 성산에 도착해 저녁 전까지 쉬어요.'),
+meal('18:30',a,'성산 저녁',a==='che'?'18:05':'18:00')];
 if(d===1)return [
 ...(w?[e('11:00',b,'바다가 보이는 카페','창가에서 커피 한 잔으로 시작해요. 루프탑은 건너뜁니다.','10:30')]:[e('11:25','sea','광치기해변에서 가족사진','주차장에서 가까운 전망 지점까지 왕복 10~15분만 걸어요. 모래사장이나 갯바위까지 내려갈 필요는 없어요.','11:00')]),
 meal('12:15',a,'점심','11:55'),
@@ -56,15 +65,26 @@ meal('17:20',c,'저녁',w?'16:50':'16:40'),
 ] ;
 if(d===2)return [
 meal('11:40',a,'브런치',a==='che'?'11:00':a==='mo'?'10:35':'10:45'),
-w?e('13:25','mu','해녀박물관','13:50까지 상설전시 위주로 관람해요. 화~일 09:00~18:00. 피곤하면 한 전시실만 보고 카페로 이동하세요.','12:50'):e('13:25','bi','비자림 입구에서 20~30분','입구에서 평탄한 길을 10~15분 걸은 뒤 같은 길로 돌아오세요. 일반 2명과 청소년 1명 합계 7,500원. 17시 입장 마감.','12:50'),
-e('14:20',b,b==='ha'?'세화 바다와 당근케이크':'월정리 창가에서 쉬기',b==='ha'?'15:20까지 한 시간 휴식. 저녁에 후식을 드실 계획이면 케이크 한 조각만 나눠 보세요.':'월정리로 바로 이동해 가방을 풀기 전 커피 한 잔.','13:50','차량','선택'),
+e('12:30',null,'제주항공 모바일 체크인','7C154 모바일 체크인이 열리는 시각. 세 사람 탑승권과 위탁수하물 여부를 확인하세요.','',null,'준비'),
+w?e('13:25','mu','해녀박물관','13:55까지 상설전시 위주로 관람해요. 화~일 09:00~18:00. 피곤하면 한 전시실만 보고 카페로 이동하세요.','12:50'):e('13:25','bi','비자림 입구에서 20~30분','입구에서 평탄한 길을 10~15분 걸은 뒤 같은 길로 돌아오세요. 일반 2명과 청소년 1명 합계 7,500원. 17시 입장 마감.','12:50'),
+e('14:20',b,b==='ha'?'세화 바다와 당근케이크':'월정리 창가에서 쉬기',b==='ha'?'15:20까지 한 시간 휴식. 저녁에 후식을 드실 계획이면 케이크 한 조각만 나눠 보세요.':'월정리로 바로 이동해 가방을 풀기 전 커피 한 잔.','13:55','차량','선택'),
 ...(!w?[e('15:45','wo','월정리 바다 잠깐 보기','주차가 쉬울 때만 10분 정도 머물러요. 바람이 세면 실내에서 쉬어요.','15:20','차량','선택')]:[]),
 meal('17:50',c,'저녁',c==='hm'?'17:10':c==='py'?'17:25':'17:35'),
 ];
-return [e('오전','air','제주공항으로','차량 반납과 공항 수속에 여유를 두세요.')];
+const depart=w?'08:30':'08:50';
+return [
+e(depart,'wo','월정리 출발','출발 전 짐과 충전 잔량을 확인하세요. 지도에는 월정리 지역을 대표하는 해변을 표시했어요.'),
+e('10:10','pol','폴스타 핸드오버 제주 도착','제주시 연삼로 259 1층. 반납 시작 전까지 짐을 내리고 차량을 점검하세요.',depart),
+e('10:30','pol','폴스타 차량 반납','10:30은 희망 시각으로 센터와 협의가 필요합니다. 지연되면 동승자와 짐은 택시로 먼저 공항으로 이동하세요.','',null,'시각 미정'),
+e('10:45','pol','공항행 택시 출발','차량 반납을 마치고 제주공항 국내선 출발층으로 이동하세요.','',null,'목표'),
+e('11:10','air','제주공항 국내선 도착','수하물을 맡기고 보안검색을 거쳐 11:50까지 탑승구에 도착하는 게 목표예요.','10:45','택시'),
+e('12:30','air','제주항공 7C154','제주 국내선 출발 → 김포 13:45 도착. 탑승권과 현장 안내에 따라 탑승하세요.','',null,'확정'),
+e('13:45','gmp','김포공항 국내선 도착','수하물을 찾은 뒤 늦은 점심을 드세요.','',null,'확정')];
 }
 const tasks=[
+['handover','여행 전','폴스타 픽업·반납 시각 협의','제주시 연삼로 259 1층. 첫날 14:50 인수와 마지막 날 10:30 반납을 요청하고 10:45까지 반납 완료가 가능한지 확인하세요.','pol'],
 ['food','여행 전','영업시간과 주문 조건','세트 최소 인원과 재료 소진 여부를 확인하세요.','vie','py'],
 ['walk','여행 전','바람을 막아 줄 겉옷과 편한 신발','해안에서는 주차장에 가까운 전망 지점을 이용하세요.'],
 ['forecast','매일 아침','비와 바람 확인','날씨에 따라 실내 일정을 선택하세요.','aq','mu'],
+['boarding','셋째 날 12:30부터','제주항공 7C154 모바일 체크인','탑승권과 위탁수하물 여부를 확인하세요.','jc'],
 ['road','마지막 날','이동 시간 확인','교통과 수속 여유를 확보하세요.','air']];
